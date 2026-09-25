@@ -561,7 +561,7 @@
                 </div>
 
                 <div class="space-y-3 pt-2">
-                    <a id="guideDownloadBtn" href="#" onclick="downloadGuide(event)" class="w-full bg-fort-teal hover:bg-fort-darkTeal text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg transition-all text-xs sm:text-sm flex items-center justify-center gap-2">
+                    <a id="guideDownloadBtn" href="https://consulting-tech-solutions.github.io/universityinquiryguide/" target="_blank" class="w-full bg-fort-teal hover:bg-fort-darkTeal text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg transition-all text-xs sm:text-sm inline-flex items-center justify-center gap-2">
                         <i class="fa-solid fa-file-arrow-down text-lg"></i>
                         <span>Download 2026 Study Abroad & Scholarship Guide</span>
                     </a>
@@ -778,12 +778,14 @@
         function downloadGuide(e) {
             e.preventDefault();
             showToast("Downloading Scholarship Guide...", "info");
-            const dummyContent = "EDUCATION FORT - 2026 SCHOLARSHIP GUIDE\nInquiry recipient: funnelflowgroup@outlook.com";
-            const blob = new Blob([dummyContent], { type: 'text/plain' });
-            const url = window.URL.createObjectURL(blob);
+                        
+            // Point directly to the exact PDF filename hosted on GitHub Pages
+            const guideUrl = "https://consulting-tech-solutions.github.io/universityinquiryguide/Study_Abroad_and_Scholarship_Guide.pdf";
+            
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'Education_Fort_Scholarship_Guide.txt';
+            a.target = '_blank';
+            a.download = 'Study_Abroad_and_Scholarship_Guide.pdf';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
